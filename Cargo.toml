@@ -1,0 +1,15 @@
+[package]
+name = "eve"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.98"
+clap = { version = "4.5.42", features = ["derive"] }
+libc = { version = "0.2.174" }
+
+[profile.release]
+lto = "fat" # 92%
+strip = true # 13%
+codegen-units = 1 # 7%
+opt-level = 3
