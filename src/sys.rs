@@ -176,6 +176,8 @@ impl EveSys {
             self.memory.total = lgrp_mem_total_sz;
             self.memory.used = lgrp_mem_total_sz - lgrp_mem_free_sz;
         }
+
+        unsafe { libc::lgrp_fini(cookie) };
         Ok(())
     }
 
